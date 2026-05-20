@@ -25,7 +25,7 @@ class Agendamento(BaseModel):
 @app.on_event("startup")
 def iniciar_scheduler():
     scheduler = BackgroundScheduler()
-    scheduler.add_job(verificar_agendamentos, "interval", minutes=1)
+    scheduler.add_job(verificar_agendamentos, "interval", seconds=40)
     scheduler.start()
 
 
